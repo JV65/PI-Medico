@@ -1,0 +1,19 @@
+#{extends 'main.html' /}
+#{set title:'Cadastro de Médico' /}
+
+<form action="@{Medicos.salvar()}" method="post">
+    <label>Nome:</label>
+    <input type="text" name="medico.nome"><br>
+
+    <label>CRM:</label>
+    <input type="number" name="medico.crm"><br>
+
+    <label>Especialidade:</label>
+    <select name="medico.especialidade.id">
+        #{list items:especialidades, as:'e'}
+            <option value="${e.id}">${e.nome}</option>
+        #{/list}
+    </select><br>
+
+    <button type="submit">Salvar</button>
+</form>

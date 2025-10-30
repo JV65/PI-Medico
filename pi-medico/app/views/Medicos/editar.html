@@ -1,0 +1,19 @@
+#{extends 'main.html' /}
+#{set title:'Editar Médico' /}
+
+<form action="@{Medicos.atualizar(medico.id)}" method="post">
+    <label>Nome:</label>
+    <input type="text" name="medico.nome" value="${medico.nome}"><br>
+
+    <label>CRM:</label>
+    <input type="number" name="medico.crm" value="${medico.crm}"><br>
+
+    <label>Especialidade:</label>
+    <select name="medico.especialidade.id">
+        #{list items:especialidades, as:'e'}
+            <option value="${e.id}" #{if e.id == medico.especialidade.id}selected#{/if}>${e.nome}</option>
+        #{/list}
+    </select><br>
+
+    <button type="submit">Atualizar</button>
+</form>

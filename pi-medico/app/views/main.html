@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>${title}</title>
+</head>
+<body>
+    <h2>${title}</h2>
+
+    #{if session.get("usuarioLogado")}
+        <p>Logado como: <strong>${session.get("usuarioLogado")}</strong></p>
+    #{/if}
+
+    #{doLayout /}
+
+    <p style="color:red">${flash.error}</p>
+    <p style="color:green">${flash.success}</p>
+</body>
+</html>

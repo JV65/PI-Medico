@@ -1,0 +1,26 @@
+#{extends 'main.html' /}
+#{set title:'Lista de Médicos' /}
+
+<p><a href="@{Medicos.form()}">Cadastrar novo médico</a></p>
+
+<table border="1">
+    <tr>
+        <th>Nome</th>
+        <th>CRM</th>
+        <th>Especialidade</th>
+        <th>Ações</th>
+    </tr>
+    #{list items:medicos, as:'m'}
+        <tr>
+            <td>${m.nome}</td>
+            <td>${m.crm}</td>
+            <td>${m.especialidade.nome}</td>
+            <td>
+                <a href="@{Medicos.editar(m.id)}">Editar</a> |
+                <a href="@{Medicos.remover(m.id)}">Remover</a>
+            </td>
+        </tr>
+    #{/list}
+</table>
+
+<p><a href="@{Operadores.logout()}">Sair</a></p>
